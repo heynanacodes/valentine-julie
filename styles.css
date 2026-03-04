@@ -1,0 +1,936 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Dancing Script', cursive;
+  background: #fff;
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ============ DOODLES ============ */
+.doodles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.doodle {
+  position: absolute;
+  animation: float 3s ease-in-out infinite;
+}
+
+.doodle.heart {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+}
+
+.doodle.heart::before,
+.doodle.heart::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 24px;
+  background: transparent;
+  border: 2px solid #ffb6c1;
+  border-radius: 15px 15px 0 0;
+}
+
+.doodle.heart::before {
+  left: 15px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+.doodle.heart::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+.doodle.heart.small {
+  transform: scale(0.6);
+}
+
+.doodle.sparkle {
+  width: 20px;
+  height: 20px;
+}
+
+.doodle.sparkle::before,
+.doodle.sparkle::after {
+  content: '';
+  position: absolute;
+  background: #ffd700;
+  border-radius: 2px;
+}
+
+.doodle.sparkle::before {
+  width: 2px;
+  height: 20px;
+  left: 9px;
+  top: 0;
+}
+
+.doodle.sparkle::after {
+  width: 20px;
+  height: 2px;
+  left: 0;
+  top: 9px;
+}
+
+.doodle.double-heart {
+  width: 40px;
+  height: 25px;
+}
+
+.doodle.double-heart::before,
+.doodle.double-heart::after {
+  content: '♡';
+  position: absolute;
+  font-size: 20px;
+  color: #ff69b4;
+}
+
+.doodle.double-heart::before {
+  left: 0;
+}
+
+.doodle.double-heart::after {
+  left: 18px;
+  top: -3px;
+  font-size: 16px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* Stagger animations */
+.doodle:nth-child(1) { animation-delay: 0s; }
+.doodle:nth-child(2) { animation-delay: 0.2s; }
+.doodle:nth-child(3) { animation-delay: 0.4s; }
+.doodle:nth-child(4) { animation-delay: 0.6s; }
+.doodle:nth-child(5) { animation-delay: 0.8s; }
+.doodle:nth-child(6) { animation-delay: 1s; }
+.doodle:nth-child(7) { animation-delay: 1.2s; }
+.doodle:nth-child(8) { animation-delay: 1.4s; }
+.doodle:nth-child(9) { animation-delay: 1.6s; }
+.doodle:nth-child(10) { animation-delay: 1.8s; }
+.doodle:nth-child(11) { animation-delay: 0.1s; }
+.doodle:nth-child(12) { animation-delay: 0.3s; }
+.doodle:nth-child(13) { animation-delay: 0.5s; }
+.doodle:nth-child(14) { animation-delay: 0.7s; }
+.doodle:nth-child(15) { animation-delay: 0.9s; }
+.doodle:nth-child(16) { animation-delay: 1.1s; }
+.doodle:nth-child(17) { animation-delay: 1.3s; }
+.doodle:nth-child(18) { animation-delay: 1.5s; }
+.doodle:nth-child(19) { animation-delay: 1.7s; }
+
+/* ============ PAGES ============ */
+.pages-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  z-index: 2;
+}
+
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  cursor: pointer;
+}
+
+.page.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.content {
+  text-align: center;
+  padding: 20px;
+  margin-bottom: 0;
+  position: relative;
+  z-index: 5;
+}
+
+.title {
+  font-family: 'Satisfy', cursive;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  color: #333;
+  margin: 10px 0;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.title.accent {
+  color: #ff69b4;
+  font-style: italic;
+}
+
+.title.huge {
+  font-size: clamp(3rem, 12vw, 7rem);
+  color: #ff1493;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.title.yay {
+  font-size: clamp(3rem, 10vw, 6rem);
+  color: #ff69b4;
+  animation: bounce 0.6s ease infinite;
+}
+
+.subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: #ff69b4;
+  margin-top: 20px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* ============ TAP HINT ============ */
+.tap-hint {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Dancing Script', cursive;
+  font-size: 1rem;
+  color: #aaa;
+  animation: fadeInOut 2s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ============ BUTTONS ============ */
+.buttons-container {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.btn {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  padding: 15px 50px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.yes-btn {
+  background: linear-gradient(135deg, #ff69b4, #ff1493);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+}
+
+.yes-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+}
+
+.no-btn {
+  background: #f0f0f0;
+  color: #999;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.no-btn:hover {
+  background: #e0e0e0;
+}
+
+/* Yes button growth states */
+.yes-btn.grow-1 {
+  transform: scale(1.15);
+  padding: 17px 55px;
+}
+
+.yes-btn.grow-2 {
+  transform: scale(1.3);
+  padding: 19px 60px;
+}
+
+.yes-btn.grow-3 {
+  transform: scale(1.5);
+  padding: 21px 65px;
+}
+
+.yes-btn.grow-4 {
+  transform: scale(1.7);
+  padding: 24px 72px;
+}
+
+.yes-btn.grow-5 {
+  transform: scale(1.9);
+  padding: 27px 80px;
+}
+
+.yes-btn.grow-6 {
+  transform: scale(2.2);
+  padding: 35px 100px;
+  z-index: 10;
+}
+
+/* ============ CHARACTER ============ */
+.character-container {
+  position: relative;
+  width: 200px;
+  height: 220px;
+  z-index: 1;
+  margin-top: 10px;
+  transform: scale(0.75);
+}
+
+.character {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.character-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Head */
+.head {
+  position: absolute;
+  width: 100px;
+  height: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+}
+
+.head.tilted {
+  animation: tilt 2s ease-in-out infinite;
+}
+
+@keyframes tilt {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  50% { transform: translateX(-50%) rotate(10deg); }
+}
+
+/* Hair */
+.hair {
+  position: absolute;
+  width: 110px;
+  height: 70px;
+  background: #1a1a1a;
+  border-radius: 55px 55px 20px 20px;
+  top: -5px;
+  left: -5px;
+  z-index: 1;
+}
+
+.hair::before {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 40px;
+  background: #1a1a1a;
+  border-radius: 0 0 15px 15px;
+  top: 40px;
+  left: 10px;
+}
+
+.hair::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 35px;
+  background: #1a1a1a;
+  border-radius: 0 0 12px 12px;
+  top: 45px;
+  right: 15px;
+}
+
+.hair.bouncy {
+  animation: hairBounce 0.5s ease infinite;
+}
+
+@keyframes hairBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Face */
+.face {
+  position: absolute;
+  width: 90px;
+  height: 95px;
+  background: #fce4d6;
+  border-radius: 45px 45px 35px 35px;
+  top: 15px;
+  left: 5px;
+  z-index: 2;
+}
+
+/* Eyes */
+.eyes {
+  position: absolute;
+  width: 100%;
+  top: 35px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.eye {
+  width: 18px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #333;
+}
+
+.eye.big {
+  width: 24px;
+  height: 28px;
+}
+
+.pupil {
+  width: 10px;
+  height: 12px;
+  background: #1a1a1a;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: lookAround 4s ease-in-out infinite;
+}
+
+.pupil.sparkly::after {
+  content: '✨';
+  position: absolute;
+  font-size: 8px;
+  top: -8px;
+  right: -8px;
+}
+
+.pupil.shiny::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+}
+
+@keyframes lookAround {
+  0%, 100% { transform: translate(-50%, -50%); }
+  25% { transform: translate(-30%, -50%); }
+  75% { transform: translate(-70%, -50%); }
+}
+
+.eyes.looking-down .pupil {
+  animation: none;
+  transform: translate(-50%, -20%);
+}
+
+.eyes.wide .eye {
+  width: 22px;
+  height: 26px;
+}
+
+.eyes.puppy .eye {
+  width: 26px;
+  height: 30px;
+}
+
+.eyes.puppy .pupil {
+  width: 14px;
+  height: 16px;
+  animation: puppyEyes 2s ease-in-out infinite;
+}
+
+@keyframes puppyEyes {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.eyes.hopeful .pupil {
+  animation: hopefulLook 3s ease-in-out infinite;
+}
+
+@keyframes hopefulLook {
+  0%, 100% { transform: translate(-50%, -60%); }
+  50% { transform: translate(-50%, -40%); }
+}
+
+.eyes.closed-happy .eye {
+  height: 4px;
+  border-radius: 0 0 10px 10px;
+  background: #1a1a1a;
+  border: none;
+}
+
+/* Blush */
+.blush {
+  position: absolute;
+  width: 20px;
+  height: 10px;
+  background: #ffb6c1;
+  border-radius: 50%;
+  top: 55px;
+  opacity: 0.7;
+}
+
+.blush.left { left: 8px; }
+.blush.right { right: 8px; }
+
+.blush.intense {
+  width: 25px;
+  height: 12px;
+  opacity: 0.9;
+  background: #ff91a4;
+}
+
+/* Mouth */
+.mouth {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.mouth.shy {
+  width: 15px;
+  height: 8px;
+  border: 2px solid #e88b8b;
+  border-top: none;
+  border-radius: 0 0 15px 15px;
+}
+
+.mouth.nervous {
+  width: 20px;
+  height: 3px;
+  background: #e88b8b;
+  border-radius: 2px;
+}
+
+.mouth.nervous::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 2px solid #e88b8b;
+  border-left: none;
+  border-top: none;
+  transform: rotate(45deg);
+  right: -8px;
+  top: -2px;
+}
+
+.mouth.anticipation {
+  width: 20px;
+  height: 15px;
+  background: #1a1a1a;
+  border-radius: 50%;
+}
+
+.mouth.happy {
+  width: 25px;
+  height: 12px;
+  border: 3px solid #e88b8b;
+  border-top: none;
+  border-radius: 0 0 20px 20px;
+}
+
+.mouth.hopeful-smile {
+  width: 20px;
+  height: 10px;
+  border: 2px solid #e88b8b;
+  border-top: none;
+  border-radius: 0 0 15px 15px;
+  animation: hopefulSmile 2s ease-in-out infinite;
+}
+
+@keyframes hopefulSmile {
+  0%, 100% { width: 20px; }
+  50% { width: 25px; }
+}
+
+.mouth.big-smile {
+  width: 35px;
+  height: 18px;
+  background: #1a1a1a;
+  border-radius: 0 0 35px 35px;
+  overflow: hidden;
+}
+
+.mouth.big-smile::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 10px;
+  background: #ff6b6b;
+  border-radius: 0 0 15px 15px;
+  bottom: 0;
+  left: 5px;
+}
+
+/* Neck */
+.neck {
+  position: absolute;
+  width: 30px;
+  height: 20px;
+  background: #fce4d6;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 105px;
+}
+
+/* Torso */
+.torso {
+  position: absolute;
+  width: 80px;
+  height: 100px;
+  top: 115px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.shirt {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%);
+  border-radius: 20px 20px 0 0;
+  border: 2px solid #e0e0e0;
+  position: relative;
+}
+
+.shirt::before {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 60px;
+  background: #e0e0e0;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 10px;
+}
+
+/* Arms - Basic */
+.arm {
+  position: absolute;
+  width: 25px;
+  height: 70px;
+  background: #fce4d6;
+  border-radius: 15px;
+  top: 125px;
+}
+
+.arm.left { left: 25px; }
+.arm.right { right: 25px; }
+
+/* Pose: Shy hair touching */
+.pose-shy-hair .arm.left.raised {
+  transform: rotate(-30deg);
+  top: 80px;
+  left: 100px;
+  animation: touchHair 2s ease-in-out infinite;
+}
+
+@keyframes touchHair {
+  0%, 100% { transform: rotate(-30deg); }
+  50% { transform: rotate(-25deg) translateY(-5px); }
+}
+
+.pose-shy-hair .arm.right.down {
+  transform: rotate(10deg);
+  top: 130px;
+  right: 30px;
+}
+
+.hand.touching-hair {
+  width: 22px;
+  height: 22px;
+  background: #fce4d6;
+  border-radius: 50%;
+  position: absolute;
+  top: -5px;
+  left: 2px;
+}
+
+/* Pose: Fingers touching */
+.arms-together {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+}
+
+.arms-together .arm {
+  position: relative;
+  width: 20px;
+  height: 50px;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.fingers-touching {
+  position: absolute;
+  width: 30px;
+  height: 20px;
+  top: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: fingersTouching 1.5s ease-in-out infinite;
+}
+
+.fingers-touching::before,
+.fingers-touching::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  background: #fce4d6;
+  border-radius: 4px;
+  top: 0;
+}
+
+.fingers-touching::before { left: 5px; }
+.fingers-touching::after { right: 5px; }
+
+@keyframes fingersTouching {
+  0%, 100% { gap: 2px; }
+  50% { gap: 0px; }
+}
+
+/* Pose: Anticipation */
+.pose-anticipation .arm.left.excited {
+  transform: rotate(-45deg);
+  top: 120px;
+  left: 15px;
+  animation: excitedLeft 0.8s ease-in-out infinite;
+}
+
+.pose-anticipation .arm.right.excited {
+  transform: rotate(45deg);
+  top: 120px;
+  right: 15px;
+  animation: excitedRight 0.8s ease-in-out infinite;
+}
+
+@keyframes excitedLeft {
+  0%, 100% { transform: rotate(-45deg); }
+  50% { transform: rotate(-50deg) translateY(-5px); }
+}
+
+@keyframes excitedRight {
+  0%, 100% { transform: rotate(45deg); }
+  50% { transform: rotate(50deg) translateY(-5px); }
+}
+
+/* Pose: Puppy (cute hands near face) */
+.arms-cute {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.hand.cute {
+  width: 30px;
+  height: 30px;
+  background: #fce4d6;
+  border-radius: 50%;
+  animation: cuteHands 1s ease-in-out infinite;
+}
+
+.hand.cute.left { animation-delay: 0s; }
+.hand.cute.right { animation-delay: 0.5s; }
+
+@keyframes cuteHands {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg) scale(1.1); }
+}
+
+/* Pose: Hopeful (prayer hands) */
+.pose-hopeful .arm.left.prayer {
+  transform: rotate(30deg);
+  top: 140px;
+  left: 55px;
+}
+
+.pose-hopeful .arm.right.prayer {
+  transform: rotate(-30deg);
+  top: 140px;
+  right: 55px;
+}
+
+/* Pose: Celebrating */
+.character-body.celebrating {
+  animation: celebrateBody 0.5s ease infinite;
+}
+
+@keyframes celebrateBody {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.arms-celebrating {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.arms-celebrating .arm {
+  position: relative;
+  width: 25px;
+  height: 70px;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.arms-celebrating .arm.left.up {
+  transform: rotate(-45deg);
+  animation: armWaveLeft 0.4s ease infinite;
+}
+
+.arms-celebrating .arm.right.up {
+  transform: rotate(45deg);
+  animation: armWaveRight 0.4s ease infinite alternate;
+}
+
+@keyframes armWaveLeft {
+  0%, 100% { transform: rotate(-45deg); }
+  50% { transform: rotate(-60deg); }
+}
+
+@keyframes armWaveRight {
+  0%, 100% { transform: rotate(45deg); }
+  50% { transform: rotate(60deg); }
+}
+
+/* ============ CELEBRATION ============ */
+.celebration {
+  position: relative;
+}
+
+.floating-hearts {
+  position: absolute;
+  width: 100%;
+  top: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.floating-hearts span {
+  font-size: 2rem;
+  animation: floatUp 2s ease-in-out infinite;
+}
+
+.floating-hearts span:nth-child(1) { animation-delay: 0s; }
+.floating-hearts span:nth-child(2) { animation-delay: 0.2s; }
+.floating-hearts span:nth-child(3) { animation-delay: 0.4s; }
+.floating-hearts span:nth-child(4) { animation-delay: 0.6s; }
+.floating-hearts span:nth-child(5) { animation-delay: 0.8s; }
+.floating-hearts span:nth-child(6) { animation-delay: 1s; }
+.floating-hearts span:nth-child(7) { animation-delay: 1.2s; }
+.floating-hearts span:nth-child(8) { animation-delay: 1.4s; }
+.floating-hearts span:nth-child(9) { animation-delay: 1.6s; }
+.floating-hearts span:nth-child(10) { animation-delay: 1.8s; }
+
+@keyframes floatUp {
+  0% { 
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% { 
+    opacity: 0;
+    transform: translateY(-100px) scale(1.5);
+  }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 600px) {
+  .character-container {
+    transform: translateX(-50%) scale(0.8);
+    bottom: 30px;
+  }
+  
+  .buttons-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .btn {
+    padding: 12px 40px;
+    font-size: 1.5rem;
+  }
+  
+  .yes-btn.grow-1 { transform: scale(1.1); }
+  .yes-btn.grow-2 { transform: scale(1.2); }
+  .yes-btn.grow-3 { transform: scale(1.35); }
+  .yes-btn.grow-4 { transform: scale(1.5); }
+  .yes-btn.grow-5 { transform: scale(1.65); }
+  .yes-btn.grow-6 { transform: scale(1.8); }
+}
